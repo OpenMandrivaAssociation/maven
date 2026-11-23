@@ -70,7 +70,7 @@ BuildRequires:	mvn(javax.enterprise:cdi-api)
 BuildRequires:	mvn(javax.servlet:javax.servlet-api)
 BuildRequires:	mvn(org.osgi:osgi.core)
 BuildRequires:	mvn(org.codehaus.plexus:plexus-utils)
-BuildRequires:	%{_javadir}/plexus-utils-3.6.4.jar
+BuildRequires:	/usr/share/java/plexus-utils-3.6.4.jar
 BuildRequires:	mvn(org.codehaus.plexus:plexus-classworlds) >= 2.7.0
 BuildRequires:	mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:	mvn(org.ow2.asm:asm)
