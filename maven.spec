@@ -341,7 +341,11 @@ sed -i "s|/usr/share/javapackages-bootstrap/|$jpb/|g" \
 # artifact under compatVersions only. An empty list means SYSTEM, the
 # older unversioned jar, so a request for 2.0.17.MBI opened slf4j-api.jar
 # (1.7.36) and maven-slf4j-provider could not see the 2.0 SPI. A second
-# metadata file repeats each version text as a compat key.
+# metadata file repeats each version text as a compat key. Maven 3.10.2
+# requests 2.0.20, which is not in that index, so the same fallback
+# compiled slf4j-simple 2.0.20 against the 1.7 jar. Alias 2.0.20 to the
+# system 2.0.20 API when that jar is installed, otherwise to the
+# bootstrap 2.0.17 jar (it already has the 2.0.20 methods).
 python - "$jpb/maven-metadata" << 'PY'
 import sys
 import xml.etree.ElementTree as ET
@@ -396,6 +400,29 @@ for path in sorted(meta.glob("*.xml")):
             if child is not None:
                 copy.append(ET.fromstring(ET.tostring(child)))
         arts_out.append(copy)
+
+extra = []
+api_jar = Path("/usr/share/java/slf4j2/slf4j-api-2.0.20.jar")
+api_pom = Path("/usr/share/maven-poms/slf4j-api.pom")
+for node in list(arts_out):
+    if node.findtext("groupId") != "org.slf4j":
+        continue
+    if node.findtext("version") != "2.0.17.MBI":
+        continue
+    copy = ET.fromstring(ET.tostring(node))
+    copy.find("version").text = "2.0.20"
+    compat = copy.find("compatVersions")
+    compat.clear()
+    for text in ("2.0.20", "2.0.20.MBI"):
+        ET.SubElement(compat, "version").text = text
+    ext = copy.findtext("extension") or "jar"
+    if copy.findtext("artifactId") == "slf4j-api" and ext == "jar" and api_jar.is_file():
+        copy.find("path").text = str(api_jar)
+    if copy.findtext("artifactId") == "slf4j-api" and ext == "pom" and api_pom.is_file():
+        copy.find("path").text = str(api_pom)
+    extra.append(copy)
+for node in extra:
+    arts_out.append(node)
 
 if len(arts_out):
     dest.write_bytes(ET.tostring(root_out, encoding="utf-8", xml_declaration=True))
