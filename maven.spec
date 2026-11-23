@@ -69,8 +69,9 @@ BuildRequires:	mvn(javax.annotation:javax.annotation-api)
 BuildRequires:	mvn(javax.enterprise:cdi-api)
 BuildRequires:	mvn(javax.servlet:javax.servlet-api)
 BuildRequires:	mvn(org.osgi:osgi.core)
-BuildRequires:	mvn(org.codehaus.plexus:plexus-utils)
-BuildRequires:	/usr/share/java/plexus-utils-3.6.4.jar
+# plexus-utils 4.2.0 provides this and ships plexus-utils-3.6.4.jar.
+# An absolute jar path is not resolvable by dnf builddep.
+BuildRequires:	mvn(org.codehaus.plexus:plexus-utils) = 3.6.4
 BuildRequires:	mvn(org.codehaus.plexus:plexus-classworlds) >= 2.7.0
 BuildRequires:	mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:	mvn(org.ow2.asm:asm)
