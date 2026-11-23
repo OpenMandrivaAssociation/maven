@@ -56,7 +56,8 @@ BuildRequires:	sysjar
 # 3.10.1 embedder compiles against jakarta.annotation-api. The bootstrap
 # tree only has the old javax.annotation coordinate.
 BuildRequires:	mvn(jakarta.annotation:jakarta.annotation-api) = 1.3.5
-# Private Sisu 1.1.2 compile. Same jars eclipse-sisu builds against.
+# Private Sisu 1.1.2 compile. plexus-utils.jar is 4.2.0, which no longer
+# contains Xpp3Dom. Maven 3.10.2 pins plexus-utils 3.6.4.
 BuildRequires:	java-current-devel
 BuildRequires:	mvn(com.google.inject:guice)
 BuildRequires:	mvn(com.google.inject.extensions:guice-servlet)
@@ -69,6 +70,7 @@ BuildRequires:	mvn(javax.enterprise:cdi-api)
 BuildRequires:	mvn(javax.servlet:javax.servlet-api)
 BuildRequires:	mvn(org.osgi:osgi.core)
 BuildRequires:	mvn(org.codehaus.plexus:plexus-utils)
+BuildRequires:	%{_javadir}/plexus-utils-3.6.4.jar
 BuildRequires:	mvn(org.codehaus.plexus:plexus-classworlds) >= 2.7.0
 BuildRequires:	mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:	mvn(org.ow2.asm:asm)
@@ -168,7 +170,7 @@ CP="$CP:%{_javadir}/slf4j-api.jar"
 CP="$CP:%{_javadir}/jakarta-annotations/jakarta.annotation-api.jar"
 CP="$CP:%{_javadir}/cdi-api.jar"
 CP="$CP:%{_javadir}/javax.servlet-4.0.1.jar"
-CP="$CP:%{_javadir}/plexus-utils.jar"
+CP="$CP:%{_javadir}/plexus-utils-3.6.4.jar"
 CP="$CP:%{_javadir}/plexus-classworlds-2.7.0.jar"
 CP="$CP:%{_javadir}/plexus-containers/plexus-component-annotations.jar"
 CP="$CP:%{_javadir}/guava.jar"
@@ -277,6 +279,7 @@ cat > "$work/org.eclipse.sisu.plexus.pom" << 'EOF'
     <dependency>
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-utils</artifactId>
+      <version>3.6.4</version>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
