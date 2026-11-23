@@ -1,7 +1,7 @@
 %bcond_without bootstrap
 
-%global resolver_version 2.0.24
-%global bundled_slf4j_version 2.0.17
+%global resolver_version 2.0.26
+%global bundled_slf4j_version 2.0.20
 # 3.10.1 calls ContainerConfiguration.setVisibilityPredicateSupplierTransformer
 # (Sisu 1.1.1+). The indexed system jar is still 0.9.0.M3.MBI.
 %global sisu_version 1.1.2
@@ -12,7 +12,7 @@
 # points XMvn at that copy: the installed configuration would open the
 # unpatched jar. A command-line definition wins.
 %{!?_sysjar_mvn:%global _sysjar_mvn %{_builddir}/jpb-root/mvn-jdk27}
-# Resolver 2.0.24 is not in the bootstrap set (that set has 2.0.9).
+# Resolver 2.0.26 is not in the bootstrap set (that set has 2.0.9).
 # sisu-root is the 1.1.2 build of inject and plexus. sysjar ranks it
 # above the installed 0.9.0.M3.MBI record. XMvn does not, until the
 # exact-version metadata below is written.
@@ -24,7 +24,7 @@
 
 Name:		maven
 Epoch:		1
-Version:	3.10.1
+Version:	3.10.2
 Release:	1
 Summary:	Java project management and project comprehension tool
 # maven itself is Apache-2.0
@@ -48,7 +48,7 @@ Source8:	https://github.com/eclipse-sisu/sisu-project/archive/refs/tags/releases
 # logback is not installed; call it by reflection so the class is optional
 Patch0:		0002-Invoke-logback-via-reflection.patch
 # Offline build: no staging repos, no launcher shell tests, no sources-classifier unpack
-Patch1:		maven-3.10.1-offline-build.patch
+Patch1:		maven-3.10.2-offline-build.patch
 
 BuildRequires:	python
 BuildRequires:	unzip
@@ -504,7 +504,7 @@ PY
 	sysjar install --buildroot %{_builddir}/resolver-root --auto .
 )
 	# XMvn resolves a request for these coordinates to the unversioned
-	# bootstrap jar (Resolver 1.9.22) and never opens the 2.0.24 jar.
+	# bootstrap jar (Resolver 1.9.22) and never opens the 2.0.26 jar.
 	# An exact version in the private metadata is the file it returns.
 	python - "$jpb/maven-metadata/resolver-%{resolver_version}.xml" "%{_builddir}/resolver-root" << 'PY'
 import json, sys

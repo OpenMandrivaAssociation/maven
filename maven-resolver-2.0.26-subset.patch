@@ -1,6 +1,6 @@
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-api/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-api/pom.xml
---- a/maven-resolver-api/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-api/pom.xml	2026-11-03 22:40:55.429275429 +0100
+diff -ru maven-resolver-2.0.26/maven-resolver-api/pom.xml patched/maven-resolver-api/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-api/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-api/pom.xml	2026-11-23 01:09:42.864425054 +0100
 @@ -39,16 +39,6 @@
    </properties>
  
@@ -18,22 +18,16 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-api/pom.xml
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-connector-basic/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-connector-basic/pom.xml
---- a/maven-resolver-connector-basic/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-connector-basic/pom.xml	2026-11-03 22:40:55.429724166 +0100
-@@ -54,27 +54,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-connector-basic/pom.xml patched/maven-resolver-connector-basic/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-connector-basic/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-connector-basic/pom.xml	2026-11-23 01:09:42.864492185 +0100
+@@ -54,21 +54,6 @@
        <groupId>org.slf4j</groupId>
        <artifactId>slf4j-api</artifactId>
      </dependency>
 -    <dependency>
 -      <groupId>org.slf4j</groupId>
 -      <artifactId>slf4j-simple</artifactId>
--      <scope>test</scope>
--    </dependency>
--    <dependency>
--      <groupId>com.google.inject</groupId>
--      <artifactId>guice</artifactId>
--      <classifier>classes</classifier>
 -      <scope>test</scope>
 -    </dependency>
 -    <dependency>
@@ -49,10 +43,10 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-connector-b
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-impl/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-impl/pom.xml
---- a/maven-resolver-impl/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-impl/pom.xml	2026-11-03 22:40:55.429639604 +0100
-@@ -71,36 +71,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-impl/pom.xml patched/maven-resolver-impl/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-impl/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-impl/pom.xml	2026-11-23 01:09:42.864565216 +0100
+@@ -64,36 +64,6 @@
        <groupId>org.slf4j</groupId>
        <artifactId>slf4j-api</artifactId>
      </dependency>
@@ -89,10 +83,10 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-impl/pom.xm
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-named-locks/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-named-locks/pom.xml
---- a/maven-resolver-named-locks/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-named-locks/pom.xml	2026-11-03 22:40:55.429541423 +0100
-@@ -42,21 +42,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-named-locks/pom.xml patched/maven-resolver-named-locks/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-named-locks/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-named-locks/pom.xml	2026-11-23 01:09:42.864629136 +0100
+@@ -42,16 +42,6 @@
        <scope>provided</scope>
        <optional>true</optional>
      </dependency>
@@ -102,11 +96,6 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-named-locks
 -      <scope>test</scope>
 -    </dependency>
 -    <dependency>
--      <groupId>org.mockito</groupId>
--      <artifactId>mockito-core</artifactId>
--      <scope>test</scope>
--    </dependency>
--    <dependency>
 -      <groupId>org.slf4j</groupId>
 -      <artifactId>slf4j-simple</artifactId>
 -      <scope>test</scope>
@@ -114,10 +103,10 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-named-locks
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-spi/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-spi/pom.xml
---- a/maven-resolver-spi/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-spi/pom.xml	2026-11-03 22:40:55.429375250 +0100
-@@ -47,11 +47,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-spi/pom.xml patched/maven-resolver-spi/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-spi/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-spi/pom.xml	2026-11-23 01:09:42.864691177 +0100
+@@ -51,16 +51,6 @@
        <groupId>com.google.code.gson</groupId>
        <artifactId>gson</artifactId>
      </dependency>
@@ -126,24 +115,30 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-spi/pom.xml
 -      <artifactId>junit-jupiter-api</artifactId>
 -      <scope>test</scope>
 -    </dependency>
+-    <dependency>
+-      <groupId>org.slf4j</groupId>
+-      <artifactId>slf4j-simple</artifactId>
+-      <scope>test</scope>
+-    </dependency>
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-transport-apache/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-transport-apache/pom.xml
---- a/maven-resolver-transport-apache/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-transport-apache/pom.xml	2026-11-03 22:40:55.429822877 +0100
-@@ -89,26 +89,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-transport-apache/pom.xml patched/maven-resolver-transport-apache/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-transport-apache/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-transport-apache/pom.xml	2026-11-23 01:09:42.864769898 +0100
+@@ -89,27 +89,6 @@
+       <scope>provided</scope>
        <optional>true</optional>
      </dependency>
- 
+-
 -    <dependency>
 -      <groupId>org.junit.jupiter</groupId>
 -      <artifactId>junit-jupiter-api</artifactId>
 -      <scope>test</scope>
 -    </dependency>
 -    <dependency>
--      <groupId>org.slf4j</groupId>
--      <artifactId>slf4j-simple</artifactId>
+-      <groupId>org.junit.jupiter</groupId>
+-      <artifactId>junit-jupiter-params</artifactId>
 -      <scope>test</scope>
 -    </dependency>
 -    <dependency>
@@ -159,13 +154,14 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-transport-a
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-transport-file/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-transport-file/pom.xml
---- a/maven-resolver-transport-file/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-transport-file/pom.xml	2026-11-03 22:40:55.429907269 +0100
-@@ -51,31 +51,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-transport-file/pom.xml patched/maven-resolver-transport-file/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-transport-file/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-transport-file/pom.xml	2026-11-23 01:09:42.864827449 +0100
+@@ -46,32 +46,6 @@
+       <scope>provided</scope>
        <optional>true</optional>
      </dependency>
- 
+-
 -    <dependency>
 -      <groupId>org.junit.jupiter</groupId>
 -      <artifactId>junit-jupiter-api</artifactId>
@@ -194,13 +190,14 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-transport-f
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-transport-wagon/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-transport-wagon/pom.xml
---- a/maven-resolver-transport-wagon/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-transport-wagon/pom.xml	2026-11-03 22:40:55.430002230 +0100
-@@ -77,32 +77,6 @@
+diff -ru maven-resolver-2.0.26/maven-resolver-transport-wagon/pom.xml patched/maven-resolver-transport-wagon/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-transport-wagon/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-transport-wagon/pom.xml	2026-11-23 01:09:42.864897260 +0100
+@@ -76,33 +76,6 @@
+       <artifactId>org.eclipse.sisu.plexus</artifactId>
        <optional>true</optional>
      </dependency>
- 
+-
 -    <dependency>
 -      <groupId>org.junit.jupiter</groupId>
 -      <artifactId>junit-jupiter-api</artifactId>
@@ -230,9 +227,9 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-transport-w
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-util/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/maven-resolver-util/pom.xml
---- a/maven-resolver-util/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/maven-resolver-util/pom.xml	2026-11-03 22:40:55.429463702 +0100
+diff -ru maven-resolver-2.0.26/maven-resolver-util/pom.xml patched/maven-resolver-util/pom.xml
+--- maven-resolver-2.0.26/maven-resolver-util/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/maven-resolver-util/pom.xml	2026-11-23 01:09:42.864950911 +0100
 @@ -43,31 +43,6 @@
        <groupId>org.apache.maven.resolver</groupId>
        <artifactId>maven-resolver-api</artifactId>
@@ -265,9 +262,9 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/maven-resolver-util/pom.xm
    </dependencies>
  
    <build>
-diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/pom.xml /tmp/resolver-patched/maven-resolver-2.0.24/pom.xml
---- a/pom.xml	2026-09-27 20:15:42.000000000 +0200
-+++ b/pom.xml	2026-11-03 22:35:29.249532855 +0100
+diff -ru maven-resolver-2.0.26/pom.xml patched/pom.xml
+--- maven-resolver-2.0.26/pom.xml	2026-11-18 19:06:44.000000000 +0100
++++ patched/pom.xml	2026-11-23 01:09:42.863784565 +0100
 @@ -44,32 +44,15 @@
    </contributors>
  
@@ -301,10 +298,12 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/pom.xml /tmp/resolver-patc
    </modules>
  
    <scm>
-@@ -236,14 +219,6 @@
+@@ -230,15 +213,6 @@
+         <artifactId>maven-resolver-test-http</artifactId>
+         <version>${project.version}</version>
        </dependency>
- 
-       <dependency>
+-
+-      <dependency>
 -        <groupId>org.eclipse.jetty</groupId>
 -        <artifactId>jetty-bom</artifactId>
 -        <version>${version.jetty}</version>
@@ -312,11 +311,10 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/pom.xml /tmp/resolver-patc
 -        <scope>import</scope>
 -      </dependency>
 -
--      <dependency>
+       <dependency>
          <groupId>org.mockito</groupId>
          <artifactId>mockito-core</artifactId>
-         <version>5.23.0</version>
-@@ -697,15 +672,6 @@
+@@ -698,15 +672,6 @@
              ]]></bnd>
            </configuration>
          </plugin>
@@ -332,7 +330,7 @@ diff -ru /tmp/resolver-pristine/maven-resolver-2.0.24/pom.xml /tmp/resolver-patc
        </plugins>
      </pluginManagement>
      <plugins>
-@@ -720,18 +686,6 @@
+@@ -723,18 +688,6 @@
          </configuration>
        </plugin>
        <plugin>
