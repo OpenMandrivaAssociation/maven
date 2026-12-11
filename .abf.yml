@@ -1,5 +1,5 @@
 sources:
   sisu-project-1.1.2.tar.gz: 97d2db724b44431f6cbec6d93af800cbdd6a9e8b
-  apache-maven-3.10.2-src.tar.gz: 62412835e13f6626044e6ab96a4ac568248da6fe
-  maven-resolver-2.0.26-source-release.zip: 6ceb38a62212d19e61353aff0fb0d763828bffba
   slf4j-simple-2.0.20-sources.jar: 6508179adb5932c4078e11359773075189c65abc
+  apache-maven-3.10.3-src.tar.gz: 24e17766700546b66c7599ab548a56d0329a47b3
+  maven-resolver-2.0.27-source-release.zip: 70fcbe20a1b4049c2c7b514228aa457e5d3e176b

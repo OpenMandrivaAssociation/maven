@@ -1,6 +1,6 @@
 %bcond_without bootstrap
 
-%global resolver_version 2.0.26
+%global resolver_version 2.0.27
 %global bundled_slf4j_version 2.0.20
 # 3.10.1 calls ContainerConfiguration.setVisibilityPredicateSupplierTransformer
 # (Sisu 1.1.1+). The indexed system jar is still 0.9.0.M3.MBI.
@@ -12,7 +12,7 @@
 # points XMvn at that copy: the installed configuration would open the
 # unpatched jar. A command-line definition wins.
 %{!?_sysjar_mvn:%global _sysjar_mvn %{_builddir}/jpb-root/mvn-jdk27}
-# Resolver 2.0.26 is not in the bootstrap set (that set has 2.0.9).
+# Resolver 2.0.27 is not in the bootstrap set (that set has 2.0.9).
 # sisu-root is the 1.1.2 build of inject and plexus. sysjar ranks it
 # above the installed 0.9.0.M3.MBI record. XMvn does not, until the
 # exact-version metadata below is written.
@@ -24,7 +24,7 @@
 
 Name:		maven
 Epoch:		1
-Version:	3.10.2
+Version:	3.10.3
 Release:	1
 Summary:	Java project management and project comprehension tool
 # maven itself is Apache-2.0
@@ -48,7 +48,7 @@ Source8:	https://github.com/eclipse-sisu/sisu-project/archive/refs/tags/releases
 # logback is not installed; call it by reflection so the class is optional
 Patch0:		0002-Invoke-logback-via-reflection.patch
 # Offline build: no staging repos, no launcher shell tests, no sources-classifier unpack
-Patch1:		maven-3.10.2-offline-build.patch
+Patch1:		maven-3.10.3-offline-build.patch
 
 BuildRequires:	python
 BuildRequires:	unzip
@@ -57,22 +57,30 @@ BuildRequires:	sysjar
 # tree only has the old javax.annotation coordinate.
 BuildRequires:	mvn(jakarta.annotation:jakarta.annotation-api) = 1.3.5
 # Private Sisu 1.1.2 compile. plexus-utils.jar is 4.2.0, which no longer
-# contains Xpp3Dom. Maven 3.10.2 pins plexus-utils 3.6.4.
-BuildRequires:	java-current-devel
+# contains Xpp3Dom. Sisu still compiles against the 3.6.4 jar.
+# Maven 3.10.3 strictly pins plexus-utils 3.7.0.
+BuildRequires:	jdk-current
 BuildRequires:	mvn(com.google.inject:guice)
 BuildRequires:	mvn(com.google.inject.extensions:guice-servlet)
 BuildRequires:	mvn(com.google.guava:guava)
 BuildRequires:	mvn(com.google.guava:failureaccess)
 BuildRequires:	mvn(javax.inject:javax.inject)
 BuildRequires:	mvn(org.slf4j:slf4j-api) >= 2.0.17
+# Wagon HTTP loads org.apache.commons.logging.LogFactory. The bootstrap
+# jcl-over-slf4j jar is SLF4J classes under that name, so the real bridge
+# has to be available while this package is built.
+BuildRequires:	mvn(org.slf4j:jcl-over-slf4j) >= 2.0.20
 BuildRequires:	mvn(javax.annotation:javax.annotation-api)
 BuildRequires:	mvn(javax.enterprise:cdi-api)
 BuildRequires:	mvn(javax.servlet:javax.servlet-api)
 BuildRequires:	mvn(org.osgi:osgi.core)
-# plexus-utils 4.2.0 provides this and ships plexus-utils-3.6.4.jar.
-# An absolute jar path is not resolvable by dnf builddep.
-BuildRequires:	mvn(org.codehaus.plexus:plexus-utils) = 3.6.4
-BuildRequires:	mvn(org.codehaus.plexus:plexus-classworlds) >= 2.7.0
+# plexus-utils 4.2.0-2 provides this and ships plexus-utils-3.7.0.jar
+# beside the 3.6 jars. An absolute jar path is not resolvable by dnf builddep.
+BuildRequires:	mvn(org.codehaus.plexus:plexus-utils) = 3.7.0
+# 2.12.2 is the jar Maven resolves. The 2.7.0 jar in that package
+# stays on the Sisu compile classpath below.
+BuildRequires:	mvn(org.codehaus.plexus:plexus-classworlds) = 2.12.2
+BuildRequires:	mvn(org.codehaus.plexus:plexus-interpolation) = 1.30.1
 BuildRequires:	mvn(org.codehaus.plexus:plexus-component-annotations)
 BuildRequires:	mvn(org.ow2.asm:asm)
 BuildSystem:	maven
@@ -159,10 +167,6 @@ test -d "$sisu/org.eclipse.sisu.inject/src/main/java"
 find "$sisu" \( -name '*.jar' -o -name '*.class' \) -delete
 rm -rf "$work"
 install -d "$work"
-sisu_java_home=${JAVA_HOME-}
-sisu_path=$PATH
-export JAVA_HOME=%{_jvmdir}/java-openjdk
-export PATH="$JAVA_HOME/bin:$PATH"
 CP="%{_javadir}/google-guice.jar"
 CP="$CP:%{_javadir}/guice/guice-servlet.jar"
 CP="$CP:%{_javadir}/atinject.jar"
@@ -299,10 +303,14 @@ sysjar install --buildroot %{_builddir}/sisu-root \
 	--file-name "org.eclipse.sisu.plexus-%{sisu_version}" \
 	--artifact "$work/org.eclipse.sisu.plexus.pom:$work/org.eclipse.sisu.plexus.jar"
 sisu_plexus=$(sysjar resolve -q --root / --root %{_builddir}/sisu-root org.eclipse.sisu:org.eclipse.sisu.plexus:1.1.2)
+# Packaged eclipse-sisu 1.1.2 wins over the private copy. Anything else
+# is the old 0.9.0.M3.MBI jar, which does not have this method.
 case $sisu_plexus in
-%{_builddir}/sisu-root/*) ;;
+%{_builddir}/sisu-root/*|%{_javadir}/org.eclipse.sisu.plexus-%{sisu_version}.jar) ;;
 *) echo "sisu 1.1.2 resolved to $sisu_plexus" >&2; exit 1 ;;
 esac
+javap -classpath "$sisu_plexus" org.codehaus.plexus.DefaultContainerConfiguration \
+	| grep -F -q setVisibilityPredicateSupplierTransformer
 python - "%{_builddir}/sisu-root" << 'PY'
 import json
 import sys
@@ -314,12 +322,6 @@ for name in ("org.eclipse.sisu.inject.sysjar", "org.eclipse.sisu.plexus.sysjar")
     if data.get("version") != "1.1.2":
         raise SystemExit(f"{name} version is {data.get('version')}")
 PY
-export PATH=$sisu_path
-if [ -n "$sisu_java_home" ]; then
-	export JAVA_HOME=$sisu_java_home
-else
-	unset JAVA_HOME
-fi
 # sisu-maven-plugin depends on org.eclipse.sisu.inject, and that
 # dependency is the ClassReader which scans JDK classes. Patch the copy
 # the metadata points at. The installed tree is not writable here.
@@ -404,6 +406,10 @@ for path in sorted(meta.glob("*.xml")):
 extra = []
 api_jar = Path("/usr/share/java/slf4j2/slf4j-api-2.0.20.jar")
 api_pom = Path("/usr/share/maven-poms/slf4j-api.pom")
+# Bootstrap records this coordinate as 2.0.17.MBI, but the jar is SLF4J
+# classes. Wagon still needs org.apache.commons.logging.LogFactory.
+jcl_jar = Path("/usr/share/java/jcl-over-slf4j.jar")
+jcl_pom = Path("/usr/share/maven-poms/jcl-over-slf4j.pom")
 for node in list(arts_out):
     if node.findtext("groupId") != "org.slf4j":
         continue
@@ -416,10 +422,19 @@ for node in list(arts_out):
     for text in ("2.0.20", "2.0.20.MBI"):
         ET.SubElement(compat, "version").text = text
     ext = copy.findtext("extension") or "jar"
-    if copy.findtext("artifactId") == "slf4j-api" and ext == "jar" and api_jar.is_file():
+    aid = copy.findtext("artifactId")
+    if aid == "slf4j-api" and ext == "jar" and api_jar.is_file():
         copy.find("path").text = str(api_jar)
-    if copy.findtext("artifactId") == "slf4j-api" and ext == "pom" and api_pom.is_file():
+    if aid == "slf4j-api" and ext == "pom" and api_pom.is_file():
         copy.find("path").text = str(api_pom)
+    if aid == "jcl-over-slf4j" and ext == "jar":
+        if not jcl_jar.is_file():
+            raise SystemExit(f"missing {jcl_jar}")
+        copy.find("path").text = str(jcl_jar)
+    if aid == "jcl-over-slf4j" and ext == "pom":
+        if not jcl_pom.is_file():
+            raise SystemExit(f"missing {jcl_pom}")
+        copy.find("path").text = str(jcl_pom)
     extra.append(copy)
 for node in extra:
     arts_out.append(node)
@@ -535,7 +550,7 @@ PY
 	sysjar install --buildroot %{_builddir}/resolver-root --auto .
 )
 	# XMvn resolves a request for these coordinates to the unversioned
-	# bootstrap jar (Resolver 1.9.22) and never opens the 2.0.26 jar.
+	# bootstrap jar (Resolver 1.9.22) and never opens the 2.0.27 jar.
 	# An exact version in the private metadata is the file it returns.
 	python - "$jpb/maven-metadata/resolver-%{resolver_version}.xml" "%{_builddir}/resolver-root" << 'PY'
 import json, sys
@@ -623,6 +638,20 @@ if [ -n "$unexpected" ]; then
 	exit 1
 fi
 
+# The assembled jcl-over-slf4j jar can still be the bootstrap SLF4J
+# classes (JavaPackages-Version: 2.0.17.MBI). httpclient then fails with
+# NoClassDefFoundError: org/apache/commons/logging/LogFactory before
+# Maven can download anything. Ship the real JCL-over-SLF4J bridge.
+jcl=%{buildroot}%{_datadir}/maven/lib/jcl-over-slf4j-%{bundled_slf4j_version}.jar
+if ! jar tf "$jcl" | grep -q '^org/apache/commons/logging/LogFactory\.class$'; then
+	cp -p %{_javadir}/jcl-over-slf4j.jar "$jcl"
+fi
+jar tf "$jcl" | grep -q '^org/apache/commons/logging/LogFactory\.class$'
+if cmp -s "$jcl" %{buildroot}%{_datadir}/maven/lib/slf4j-api-%{bundled_slf4j_version}.jar; then
+	echo "jcl-over-slf4j is still a copy of slf4j-api" >&2
+	exit 1
+fi
+
 install -d %{buildroot}%{_sysconfdir}/maven/logging
 mv %{buildroot}%{_datadir}/maven/conf/settings.xml %{buildroot}%{_sysconfdir}/maven/settings.xml
 mv %{buildroot}%{_datadir}/maven/conf/toolchains.xml %{buildroot}%{_sysconfdir}/maven/toolchains.xml
@@ -643,6 +672,43 @@ python %{SOURCE7} \
 	"$jpb" \
 	%{buildroot}%{_datadir}/maven/lib/maven-core-%{version}.jar \
 	%{buildroot}%{_datadir}/maven/toolchain
+# Lifecycle plugins are pinned to *.MBI versions that exist only in that
+# tree. Plain mvn does not go through sysjar, so without this repository
+# it asks Central for maven-resources-plugin-3.3.1.MBI and stops.
+python - %{buildroot}%{_sysconfdir}/maven/settings.xml << 'PY'
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+text = path.read_text()
+if "openmandriva-toolchain" in text:
+    raise SystemExit(0)
+profile = """    <profile>
+      <id>openmandriva-toolchain</id>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>openmandriva-toolchain</id>
+          <name>Lifecycle plugins shipped with this Maven</name>
+          <url>file:///usr/share/maven/toolchain</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+"""
+needle = "  </profiles>"
+if needle not in text:
+    raise SystemExit("settings.xml has no profiles element")
+text = text.replace(needle, profile + needle, 1)
+active = """
+  <activeProfiles>
+    <activeProfile>openmandriva-toolchain</activeProfile>
+  </activeProfiles>
+"""
+if "</settings>" not in text:
+    raise SystemExit("settings.xml has no settings close tag")
+text = text.replace("</settings>", active + "</settings>", 1)
+path.write_text(text)
+PY
 %endif
 
 install -d %{buildroot}%{_bindir}

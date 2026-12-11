@@ -1,13 +1,13 @@
---- a/.mvn/maven.config
-+++ b/.mvn/maven.config
+--- a/.mvn/maven.config	2026-12-11 14:39:08.603456841 +0100
++++ b/.mvn/maven.config	2026-12-11 14:39:08.603922686 +0100
 @@ -1,5 +1 @@
 --P
 -use-apache-snapshots
 --P
 -use-apache-staging
  
---- a/maven-core/pom.xml
-+++ b/maven-core/pom.xml
+--- a/maven-core/pom.xml	2026-12-11 14:39:08.603606952 +0100
++++ b/maven-core/pom.xml	2026-12-11 14:39:08.603978036 +0100
 @@ -160,11 +160,6 @@
        <scope>test</scope>
      </dependency>
@@ -20,9 +20,9 @@
        <groupId>org.junit.jupiter</groupId>
        <artifactId>junit-jupiter-api</artifactId>
        <scope>test</scope>
---- a/apache-maven/pom.xml
-+++ b/apache-maven/pom.xml
-@@ -343,55 +343,5 @@
+--- a/apache-maven/pom.xml	2026-12-11 14:39:08.603727094 +0100
++++ b/apache-maven/pom.xml	2026-12-11 14:39:08.604030877 +0100
+@@ -348,55 +348,5 @@
          <finalName>${project.artifactId}</finalName>
        </build>
      </profile>
@@ -41,7 +41,7 @@
 -          <plugin>
 -            <groupId>org.codehaus.mojo</groupId>
 -            <artifactId>exec-maven-plugin</artifactId>
--            <version>3.7.0</version>
+-            <version>3.8.0</version>
 -            <executions>
 -              <execution>
 -                <id>test-mvn-path-conversion</id>
@@ -78,9 +78,9 @@
 -    </profile>
    </profiles>
  </project>
---- a/maven-slf4j-provider/pom.xml
-+++ b/maven-slf4j-provider/pom.xml
-@@ -62,52 +62,4 @@
+--- a/maven-slf4j-provider/pom.xml	2026-12-11 14:39:08.603841945 +0100
++++ b/maven-slf4j-provider/pom.xml	2026-12-11 14:39:08.604067377 +0100
+@@ -62,52 +62,5 @@
      </dependency>
    </dependencies>
  
@@ -132,4 +132,5 @@
 -      </plugin>
 -    </plugins>
 -  </build>
++
  </project>

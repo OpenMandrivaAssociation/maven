@@ -1,6 +1,5 @@
-diff -ru maven-resolver-2.0.26/maven-resolver-api/pom.xml patched/maven-resolver-api/pom.xml
---- maven-resolver-2.0.26/maven-resolver-api/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-api/pom.xml	2026-11-23 01:09:42.864425054 +0100
+--- a/maven-resolver-api/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-api/pom.xml	2026-12-11 14:42:04.867771065 +0100
 @@ -39,16 +39,6 @@
    </properties>
  
@@ -18,9 +17,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-api/pom.xml patched/maven-resolver
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-connector-basic/pom.xml patched/maven-resolver-connector-basic/pom.xml
---- maven-resolver-2.0.26/maven-resolver-connector-basic/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-connector-basic/pom.xml	2026-11-23 01:09:42.864492185 +0100
+--- a/maven-resolver-connector-basic/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-connector-basic/pom.xml	2026-12-11 14:42:04.867829546 +0100
 @@ -54,21 +54,6 @@
        <groupId>org.slf4j</groupId>
        <artifactId>slf4j-api</artifactId>
@@ -43,9 +41,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-connector-basic/pom.xml patched/ma
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-impl/pom.xml patched/maven-resolver-impl/pom.xml
---- maven-resolver-2.0.26/maven-resolver-impl/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-impl/pom.xml	2026-11-23 01:09:42.864565216 +0100
+--- a/maven-resolver-impl/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-impl/pom.xml	2026-12-11 14:42:04.867876067 +0100
 @@ -64,36 +64,6 @@
        <groupId>org.slf4j</groupId>
        <artifactId>slf4j-api</artifactId>
@@ -83,9 +80,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-impl/pom.xml patched/maven-resolve
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-named-locks/pom.xml patched/maven-resolver-named-locks/pom.xml
---- maven-resolver-2.0.26/maven-resolver-named-locks/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-named-locks/pom.xml	2026-11-23 01:09:42.864629136 +0100
+--- a/maven-resolver-named-locks/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-named-locks/pom.xml	2026-12-11 14:42:04.867915857 +0100
 @@ -42,16 +42,6 @@
        <scope>provided</scope>
        <optional>true</optional>
@@ -103,9 +99,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-named-locks/pom.xml patched/maven-
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-spi/pom.xml patched/maven-resolver-spi/pom.xml
---- maven-resolver-2.0.26/maven-resolver-spi/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-spi/pom.xml	2026-11-23 01:09:42.864691177 +0100
+--- a/maven-resolver-spi/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-spi/pom.xml	2026-12-11 14:42:04.867958388 +0100
 @@ -51,16 +51,6 @@
        <groupId>com.google.code.gson</groupId>
        <artifactId>gson</artifactId>
@@ -123,9 +118,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-spi/pom.xml patched/maven-resolver
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-transport-apache/pom.xml patched/maven-resolver-transport-apache/pom.xml
---- maven-resolver-2.0.26/maven-resolver-transport-apache/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-transport-apache/pom.xml	2026-11-23 01:09:42.864769898 +0100
+--- a/maven-resolver-transport-apache/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-transport-apache/pom.xml	2026-12-11 14:42:04.868003168 +0100
 @@ -89,27 +89,6 @@
        <scope>provided</scope>
        <optional>true</optional>
@@ -154,9 +148,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-transport-apache/pom.xml patched/m
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-transport-file/pom.xml patched/maven-resolver-transport-file/pom.xml
---- maven-resolver-2.0.26/maven-resolver-transport-file/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-transport-file/pom.xml	2026-11-23 01:09:42.864827449 +0100
+--- a/maven-resolver-transport-file/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-transport-file/pom.xml	2026-12-11 14:42:04.868049839 +0100
 @@ -46,32 +46,6 @@
        <scope>provided</scope>
        <optional>true</optional>
@@ -190,9 +183,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-transport-file/pom.xml patched/mav
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-transport-wagon/pom.xml patched/maven-resolver-transport-wagon/pom.xml
---- maven-resolver-2.0.26/maven-resolver-transport-wagon/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-transport-wagon/pom.xml	2026-11-23 01:09:42.864897260 +0100
+--- a/maven-resolver-transport-wagon/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-transport-wagon/pom.xml	2026-12-11 14:42:04.868095959 +0100
 @@ -76,33 +76,6 @@
        <artifactId>org.eclipse.sisu.plexus</artifactId>
        <optional>true</optional>
@@ -216,7 +208,7 @@ diff -ru maven-resolver-2.0.26/maven-resolver-transport-wagon/pom.xml patched/ma
 -    <dependency>
 -      <groupId>org.codehaus.plexus</groupId>
 -      <artifactId>plexus-testing</artifactId>
--      <version>2.2.0</version>
+-      <version>2.3.0</version>
 -      <scope>test</scope>
 -    </dependency>
 -    <dependency>
@@ -227,9 +219,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-transport-wagon/pom.xml patched/ma
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/maven-resolver-util/pom.xml patched/maven-resolver-util/pom.xml
---- maven-resolver-2.0.26/maven-resolver-util/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/maven-resolver-util/pom.xml	2026-11-23 01:09:42.864950911 +0100
+--- a/maven-resolver-util/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/maven-resolver-util/pom.xml	2026-12-11 14:42:04.868141010 +0100
 @@ -43,31 +43,6 @@
        <groupId>org.apache.maven.resolver</groupId>
        <artifactId>maven-resolver-api</artifactId>
@@ -262,9 +253,8 @@ diff -ru maven-resolver-2.0.26/maven-resolver-util/pom.xml patched/maven-resolve
    </dependencies>
  
    <build>
-diff -ru maven-resolver-2.0.26/pom.xml patched/pom.xml
---- maven-resolver-2.0.26/pom.xml	2026-11-18 19:06:44.000000000 +0100
-+++ patched/pom.xml	2026-11-23 01:09:42.863784565 +0100
+--- a/pom.xml	2026-12-07 13:33:48.000000000 +0100
++++ b/pom.xml	2026-12-11 14:42:04.868338452 +0100
 @@ -44,32 +44,15 @@
    </contributors>
  
@@ -298,7 +288,7 @@ diff -ru maven-resolver-2.0.26/pom.xml patched/pom.xml
    </modules>
  
    <scm>
-@@ -230,15 +213,6 @@
+@@ -234,15 +217,6 @@
          <artifactId>maven-resolver-test-http</artifactId>
          <version>${project.version}</version>
        </dependency>
@@ -314,7 +304,7 @@ diff -ru maven-resolver-2.0.26/pom.xml patched/pom.xml
        <dependency>
          <groupId>org.mockito</groupId>
          <artifactId>mockito-core</artifactId>
-@@ -698,15 +672,6 @@
+@@ -712,15 +686,6 @@
              ]]></bnd>
            </configuration>
          </plugin>
@@ -330,7 +320,7 @@ diff -ru maven-resolver-2.0.26/pom.xml patched/pom.xml
        </plugins>
      </pluginManagement>
      <plugins>
-@@ -723,18 +688,6 @@
+@@ -737,18 +702,6 @@
          </configuration>
        </plugin>
        <plugin>
